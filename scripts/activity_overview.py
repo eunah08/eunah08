@@ -108,8 +108,10 @@ def render(pct, ranked, t):
     W, H = 760, 290
     cx, cy, R = 575, 150, 92  # radar centre and max arm length
 
-    def arm(p):  # GitHub keeps a small minimum so 0% still sits off-centre
-        return 0 if p == 0 else max(10, R * p / 100)
+    peak = max(pct.values()) or 1
+
+    def arm(p):  # largest share reaches the end of its arm, like GitHub's chart
+        return 0 if p == 0 else max(12, R * p / peak)
 
     top = (cx, cy - arm(pct["Code review"]))
     right = (cx + arm(pct["Issues"]), cy)
